@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where to Know - Onboarding</title>
+    <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+
+    <div id="errorToast" class="toast hidden">
+        <div class="toast-timer"></div>
+        <div class="toast-content">
+            <svg class="toast-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" fill="#FF4D4F"/>
+                <path d="M12 7v6M12 17h.01" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>Password confirmation doesn't match the password</span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="logo-container">
+            <img src="img/logo.png" alt="Where to know Logo" class="site-logo">
+        </div>
+        
+        <div class="language-selector">
+            <div class="custom-dropdown" id="customDropdown">
+                <div class="dropdown-trigger" id="dropdownTrigger">
+                    <span class="selected-text" id="selectedText">English</span>
+                    <svg class="chevron" width="10" height="6" viewBox="0 0 10 6" fill="none">
+                        <path d="M1 1L5 5L9 1" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <ul class="dropdown-menu hidden" id="dropdownMenu">
+                    <li data-value="en">English</li>
+                    <li data-value="zh">Chinese</li>
+                    <li data-value="it">Italian</li>
+                    <li data-value="de">German</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-header">
+                <a href="#" id="returnBtn" class="return-link hidden">Return</a>
+                <span id="pageIndicator">Page 1 of 2</span>
+                <span class="placeholder">Next</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <section id="step1" class="form-step active">
+            <form id="formStep1">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Input email">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" placeholder="Input first name">
+                    </div>
+                    <div class="form-group half">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" placeholder="Input last name">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="country">Country</label>
+                        <div class="select-wrapper">
+                            <select id="country">
+                                <option value="" disabled selected>Select</option>
+                                <option value="ph">Philippines</option>
+                                <option value="us">United States</option>
+                                <option value="cn">China</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group half">
+                        <label for="area">Area</label>
+                        <div class="select-wrapper">
+                            <select id="area">
+                                <option value="" disabled selected>Select</option>
+                                <option value="ncr">NCR</option>
+                                <option value="calabarzon">Calabarzon</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" placeholder="Input password">
+                        <button type="button" class="toggle-password" onclick="toggleVisibility('password')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="confirmPassword" placeholder="Confirm password">
+                        <button type="button" class="toggle-password" onclick="toggleVisibility('confirmPassword')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="password-requirements">
+                    <p>Password requirements :</p>
+                    <ul>
+                        <li id="req-length" class="req-item default">
+                            <span class="icon"></span> At least 8 characters
+                        </li>
+                        <li id="req-complexity" class="req-item default">
+                            <span class="icon"></span> Include at least one number, uppercase letter, and lowercase letter
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="form-actions right-align">
+                    <button type="button" class="btn-primary" id="btnNext">Next</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="step2" class="form-step hidden">
+            <form id="formStep2">
+                <div class="form-group">
+                    <label for="hotelName">Hotel Name</label>
+                    <input type="text" id="hotelName" placeholder="Input hotel name">
+                </div>
+
+                <div class="form-group">
+                    <label>Competitor</label>
+                    <input type="text" class="mb-2" placeholder="Input competitor">
+                    <input type="text" class="mb-2" placeholder="Input competitor">
+                    <input type="text" placeholder="Input competitor">
+                </div>
+
+                <div class="form-actions center-align">
+                    <button type="submit" class="btn-primary large-btn">Submit</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="stepSuccess" class="form-step hidden success-view">
+            <p class="success-title">Dear client, your request has been successfully submitted.<br>We will contact you shortly.</p>
+            <img src="img/submit.png" alt="Success" class="success-icon">
+            <p class="success-footer">Please exit this survey by closing your web browser window.</p>
+        </section>
+
+    </main>
+    <script src="onboarding.js"></script>
+</body>
+</html>
